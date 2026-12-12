@@ -209,6 +209,11 @@ the initial value of `gameSettings`, so new games start with the standard settin
   dev server, so this is what catches a toolchain bump (Vite/Rolldown, TypeScript,
   Phaser, ...) that builds cleanly but breaks the bundled game at runtime, including on
   Dependabot PRs, which can't run the Cloudflare deployment check.
+- **Button hover test** (`tests/button-hover.spec.ts`, `chromium` project) hovers the main
+  menu's settings button and asserts the partial `Text.setStyle({ backgroundColor })`
+  hover effect changes only the background, leaving the button's size, font and padding
+  alone. It guards the Phaser `Text.setStyle` behaviour that every button's hover effect
+  relies on (changed in Phaser 4.3) against future Phaser bumps.
 - **Static checks** (`.github/workflows/static-checks.yml`) run `npm run typecheck`,
   `npm run lint` and `npm run build` on every push/PR. They are separate from the
   deployment workflow below so toolchain bumps are still verified on Dependabot PRs,
